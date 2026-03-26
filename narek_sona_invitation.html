@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Նարեկ & Սոնա — Հարսանիք</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --gold-pale: #F5EDD8;
+    --cream: #FAF6EE;
+    --dark: #1A1208;
+    --brown: #4A3520;
+    --rose: #B8876A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    font-family: 'Raleway', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* Starfield */
+  .stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    background: var(--gold-light);
+    border-radius: 50%;
+    animation: twinkle var(--dur) ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.3); }
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  /* Card */
+  .card {
+    background: linear-gradient(160deg, #FDF8EF 0%, #F5EAD4 40%, #EDE0C4 100%);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 80px rgba(201,168,76,0.25), 0 0 200px rgba(0,0,0,0.8);
+  }
+
+  /* Border ornament */
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border: 1px solid var(--gold);
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 18px;
+    border: 1px solid var(--gold);
+    opacity: 0.2;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Top floral decoration */
+  .top-decoration {
+    text-align: center;
+    padding-top: 52px;
+    padding-bottom: 10px;
+    position: relative;
+  }
+  .ornament {
+    display: block;
+    width: 280px;
+    margin: 0 auto 10px;
+    opacity: 0.85;
+  }
+
+  .announcement {
+    font-family: 'Raleway', sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+
+  /* Names */
+  .names-section {
+    text-align: center;
+    padding: 10px 40px 0;
+    position: relative;
+  }
+
+  .name-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 86px;
+    font-weight: 300;
+    color: var(--brown);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    animation: fadeUp 1.2s ease both;
+  }
+  .name-main.delay { animation-delay: 0.3s; }
+
+  .ampersand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+    margin: 4px 0;
+    animation: fadeUp 1.2s ease 0.2s both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .divider-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 24px 40px;
+    animation: fadeUp 1.2s ease 0.5s both;
+  }
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.6;
+  }
+  .divider-diamond {
+    width: 7px;
+    height: 7px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+    opacity: 0.8;
+  }
+
+  /* Date & Info */
+  .event-info {
+    text-align: center;
+    padding: 0 40px;
+    animation: fadeUp 1.2s ease 0.6s both;
+  }
+  .event-date {
+    font-family: 'Cinzel', serif;
+    font-size: 17px;
+    letter-spacing: 6px;
+    color: var(--brown);
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+  .event-details {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--rose);
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .event-location {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    color: var(--brown);
+    font-style: italic;
+    opacity: 0.8;
+  }
+
+  /* Countdown */
+  .countdown-section {
+    margin: 28px 40px;
+    animation: fadeUp 1.2s ease 0.7s both;
+  }
+  .countdown-label {
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .countdown-unit {
+    background: linear-gradient(160deg, rgba(201,168,76,0.12), rgba(201,168,76,0.04));
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 3px;
+    padding: 16px 8px 12px;
+    text-align: center;
+    position: relative;
+  }
+  .countdown-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 46px;
+    font-weight: 300;
+    color: var(--brown);
+    line-height: 1;
+    display: block;
+    transition: all 0.4s ease;
+  }
+  .countdown-unit-label {
+    font-size: 8px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 6px;
+    font-weight: 500;
+    display: block;
+  }
+
+  /* RSVP Section */
+  .rsvp-section {
+    margin: 24px 40px 48px;
+    animation: fadeUp 1.2s ease 0.8s both;
+  }
+  .rsvp-title {
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: var(--brown);
+    margin-bottom: 22px;
+    font-weight: 400;
+  }
+
+  .rsvp-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .form-row.single { grid-template-columns: 1fr; }
+
+  .input-group {
+    position: relative;
+  }
+  .input-group label {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 7px;
+  }
+  .input-group input,
+  .input-group select {
+    width: 100%;
+    background: rgba(255,255,255,0.6);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 2px;
+    padding: 12px 14px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 13px;
+    color: var(--brown);
+    outline: none;
+    transition: border-color 0.3s, background 0.3s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .input-group input::placeholder { color: rgba(74,53,32,0.4); font-size: 12px; }
+  .input-group input:focus,
+  .input-group select:focus {
+    border-color: var(--gold);
+    background: rgba(255,255,255,0.85);
+  }
+  .select-wrapper {
+    position: relative;
+  }
+  .select-wrapper::after {
+    content: '◆';
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-size: 7px;
+    pointer-events: none;
+  }
+
+  .submit-btn {
+    background: linear-gradient(135deg, var(--gold) 0%, #A8873C 100%);
+    color: var(--cream);
+    border: none;
+    padding: 16px 40px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    margin-top: 6px;
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+    font-weight: 400;
+  }
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(201,168,76,0.4);
+  }
+  .submit-btn:active { transform: translateY(0); }
+
+  /* Success state */
+  .success-message {
+    display: none;
+    text-align: center;
+    padding: 30px 20px;
+  }
+  .success-message.show { display: block; }
+  .success-icon {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 16px;
+  }
+  .success-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: var(--brown);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+  .success-text {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .rsvp-form-inner { transition: opacity 0.5s; }
+  .rsvp-form-inner.hidden { opacity: 0; pointer-events: none; height: 0; overflow: hidden; }
+
+  /* Bottom floral */
+  .bottom-decoration {
+    text-align: center;
+    padding-bottom: 48px;
+    margin-top: -10px;
+  }
+
+  /* Petals animation */
+  .petal {
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+    font-size: 14px;
+    animation: fall linear infinite;
+    opacity: 0;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-60px) rotate(0deg); opacity: 0.7; }
+    100% { transform: translateY(110vh) rotate(540deg); opacity: 0; }
+  }
+
+  /* Guests list */
+  .guests-list {
+    margin-top: 20px;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    padding-top: 16px;
+  }
+  .guests-title {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .guest-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: rgba(201,168,76,0.06);
+    border-radius: 2px;
+    margin-bottom: 6px;
+    animation: fadeUp 0.4s ease both;
+  }
+  .guest-name-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--brown);
+    font-style: italic;
+  }
+  .guest-count-badge {
+    background: linear-gradient(135deg, var(--gold), #A8873C);
+    color: white;
+    font-size: 10px;
+    font-family: 'Cinzel', serif;
+    padding: 3px 9px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 560px) {
+    .name-main { font-size: 58px; }
+    .form-row { grid-template-columns: 1fr; }
+    .countdown-num { font-size: 34px; }
+    .card::before { inset: 8px; }
+    .card::after { inset: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- Falling petals -->
+<div id="petals"></div>
+
+<div class="page">
+  <div class="card">
+
+    <!-- Top SVG Ornament -->
+    <div class="top-decoration">
+      <svg class="ornament" viewBox="0 0 280 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Central flourish -->
+        <path d="M140 10 C120 10, 100 25, 100 45 C100 65, 120 75, 140 75 C160 75, 180 65, 180 45 C180 25, 160 10, 140 10Z" stroke="#C9A84C" stroke-width="0.8" fill="none" opacity="0.4"/>
+        <!-- Left branch -->
+        <path d="M100 45 Q70 30, 40 40 Q20 45, 10 38" stroke="#C9A84C" stroke-width="0.8" fill="none"/>
+        <path d="M70 30 Q65 18, 55 22" stroke="#C9A84C" stroke-width="0.6" fill="none"/>
+        <path d="M50 37 Q45 25, 38 28" stroke="#C9A84C" stroke-width="0.6" fill="none"/>
+        <!-- Right branch -->
+        <path d="M180 45 Q210 30, 240 40 Q260 45, 270 38" stroke="#C9A84C" stroke-width="0.8" fill="none"/>
+        <path d="M210 30 Q215 18, 225 22" stroke="#C9A84C" stroke-width="0.6" fill="none"/>
+        <path d="M230 37 Q235 25, 242 28" stroke="#C9A84C" stroke-width="0.6" fill="none"/>
+        <!-- Small circles (flowers) -->
+        <circle cx="10" cy="38" r="3" stroke="#C9A84C" stroke-width="0.8" fill="none"/>
+        <circle cx="10" cy="38" r="1.5" fill="#C9A84C" opacity="0.6"/>
+        <circle cx="270" cy="38" r="3" stroke="#C9A84C" stroke-width="0.8" fill="none"/>
+        <circle cx="270" cy="38" r="1.5" fill="#C9A84C" opacity="0.6"/>
+        <circle cx="55" cy="22" r="2.5" stroke="#C9A84C" stroke-width="0.7" fill="none"/>
+        <circle cx="225" cy="22" r="2.5" stroke="#C9A84C" stroke-width="0.7" fill="none"/>
+        <circle cx="38" cy="28" r="2" stroke="#C9A84C" stroke-width="0.7" fill="none"/>
+        <circle cx="242" cy="28" r="2" stroke="#C9A84C" stroke-width="0.7" fill="none"/>
+        <!-- Center diamond -->
+        <rect x="136" y="41" width="8" height="8" transform="rotate(45 140 45)" stroke="#C9A84C" stroke-width="1" fill="rgba(201,168,76,0.2)"/>
+        <!-- Top & bottom lines through center -->
+        <line x1="140" y1="2" x2="140" y2="8" stroke="#C9A84C" stroke-width="0.8" opacity="0.6"/>
+        <line x1="140" y1="82" x2="140" y2="88" stroke="#C9A84C" stroke-width="0.8" opacity="0.6"/>
+      </svg>
+      <p class="announcement">Հրավիրատոմս · Wedding Invitation</p>
+    </div>
+
+    <!-- Names -->
+    <div class="names-section">
+      <div class="name-main">Նարեկ</div>
+      <span class="ampersand">&amp;</span>
+      <div class="name-main delay">Սոնա</div>
+    </div>
+
+    <div class="divider-ornament">
+      <div class="divider-line"></div>
+      <div class="divider-diamond"></div>
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <path d="M9 1L10.8 7.2H17.2L11.9 11L13.8 17.2L9 13.5L4.2 17.2L6.1 11L0.8 7.2H7.2L9 1Z" stroke="#C9A84C" stroke-width="0.8" fill="rgba(201,168,76,0.15)"/>
+      </svg>
+      <div class="divider-diamond"></div>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- Event Info -->
+    <div class="event-info">
+      <div class="event-date">ՀՈՒՆԻՍ 1, 2025</div>
+      <div class="event-details">Երեկոյան ժամը 18:00</div>
+      <div class="event-location">Yerevan, Armenia</div>
+    </div>
+
+    <div class="divider-ornament" style="margin-top:20px;">
+      <div class="divider-line"></div>
+      <div class="divider-diamond"></div>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- Countdown -->
+    <div class="countdown-section">
+      <p class="countdown-label">Մնացել է · Days Remaining</p>
+      <div class="countdown-grid">
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cd-days">--</span>
+          <span class="countdown-unit-label">Օր</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cd-hours">--</span>
+          <span class="countdown-unit-label">Ժամ</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cd-mins">--</span>
+          <span class="countdown-unit-label">Րոպե</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cd-secs">--</span>
+          <span class="countdown-unit-label">Վայրկյան</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider-ornament">
+      <div class="divider-line"></div>
+      <div class="divider-diamond"></div>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- RSVP -->
+    <div class="rsvp-section">
+      <p class="rsvp-title">Հաստատեք Ձեր Ներկայությունը · RSVP</p>
+
+      <div class="rsvp-form-inner" id="rsvpFormInner">
+        <div class="rsvp-form">
+          <div class="form-row">
+            <div class="input-group">
+              <label>Անուն · First Name</label>
+              <input type="text" id="firstName" placeholder="Անուն">
+            </div>
+            <div class="input-group">
+              <label>Ազգանուն · Last Name</label>
+              <input type="text" id="lastName" placeholder="Ազգանուն">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label>Հյուրերի Քանակ · Guests</label>
+              <div class="select-wrapper">
+                <select id="guestCount">
+                  <option value="">Ընտրել...</option>
+                  <option value="1">1 հոգի</option>
+                  <option value="2">2 հոգի</option>
+                  <option value="3">3 հոգի</option>
+                  <option value="4">4 հոգի</option>
+                  <option value="5">5 հոգի</option>
+                  <option value="6">6 հոգի</option>
+                </select>
+              </div>
+            </div>
+            <div class="input-group">
+              <label>Ձեր Ցանկությունը · Note</label>
+              <input type="text" id="note" placeholder="Կամընտիր...">
+            </div>
+          </div>
+          <div style="text-align:center; margin-top:6px;">
+            <button class="submit-btn" onclick="submitRSVP()">Հաստատել Ներկայությունը</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="success-message" id="successMsg">
+        <span class="success-icon">💍</span>
+        <div class="success-title">Շնորհակալություն!</div>
+        <p class="success-text">Ձեր Հաստատումն Ընդունված Է</p>
+      </div>
+
+      <!-- Guest List -->
+      <div class="guests-list" id="guestList" style="display:none;">
+        <p class="guests-title">Հյուրերի Ցուցակ · Guest List</p>
+        <div id="guestItems"></div>
+      </div>
+    </div>
+
+    <!-- Bottom decoration -->
+    <div class="bottom-decoration">
+      <svg viewBox="0 0 240 40" width="240" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M120 5 Q100 20, 80 15 Q60 10, 40 18 Q20 26, 5 20" stroke="#C9A84C" stroke-width="0.8" fill="none" opacity="0.5"/>
+        <path d="M120 5 Q140 20, 160 15 Q180 10, 200 18 Q220 26, 235 20" stroke="#C9A84C" stroke-width="0.8" fill="none" opacity="0.5"/>
+        <circle cx="120" cy="5" r="3" stroke="#C9A84C" stroke-width="0.8" fill="rgba(201,168,76,0.3)"/>
+        <circle cx="5" cy="20" r="2.5" fill="#C9A84C" opacity="0.5"/>
+        <circle cx="235" cy="20" r="2.5" fill="#C9A84C" opacity="0.5"/>
+      </svg>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// Stars
+const starsContainer = document.getElementById('stars');
+for (let i = 0; i < 80; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 2.5 + 0.5;
+  s.style.cssText = `
+    width:${size}px;height:${size}px;
+    left:${Math.random()*100}%;top:${Math.random()*100}%;
+    --dur:${2+Math.random()*4}s;
+    animation-delay:${Math.random()*4}s;
+  `;
+  starsContainer.appendChild(s);
+}
+
+// Petals
+const petalsContainer = document.getElementById('petals');
+const petalEmojis = ['🌸','🌺','✿','❀'];
+function spawnPetal() {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
+  p.style.cssText = `
+    left:${Math.random()*100}%;
+    animation-duration:${8+Math.random()*8}s;
+    animation-delay:${Math.random()*5}s;
+    font-size:${10+Math.random()*12}px;
+  `;
+  petalsContainer.appendChild(p);
+  setTimeout(() => p.remove(), 18000);
+}
+for (let i = 0; i < 12; i++) setTimeout(spawnPetal, i * 600);
+setInterval(spawnPetal, 3000);
+
+// Countdown
+function updateCountdown() {
+  const target = new Date('2026-06-01T18:00:00');
+  const now = new Date();
+  let diff = target - now;
+  if (diff < 0) diff = 0;
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+  document.getElementById('cd-days').textContent = pad(days);
+  document.getElementById('cd-hours').textContent = pad(hours);
+  document.getElementById('cd-mins').textContent = pad(mins);
+  document.getElementById('cd-secs').textContent = pad(secs);
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// RSVP
+const guests = [];
+function submitRSVP() {
+  const fn = document.getElementById('firstName').value.trim();
+  const ln = document.getElementById('lastName').value.trim();
+  const gc = document.getElementById('guestCount').value;
+  if (!fn || !ln || !gc) {
+    const fields = [
+      document.getElementById('firstName'),
+      document.getElementById('lastName'),
+      document.getElementById('guestCount')
+    ];
+    fields.forEach(f => {
+      if (!f.value.trim()) {
+        f.style.borderColor = '#C97070';
+        setTimeout(() => f.style.borderColor = '', 1500);
+      }
+    });
+    return;
+  }
+  guests.push({ name: fn + ' ' + ln, count: gc });
+  document.getElementById('rsvpFormInner').classList.add('hidden');
+  setTimeout(() => {
+    document.getElementById('successMsg').classList.add('show');
+    renderGuestList();
+    document.getElementById('guestList').style.display = 'block';
+    launchCelebration();
+  }, 500);
+}
+
+function renderGuestList() {
+  const container = document.getElementById('guestItems');
+  container.innerHTML = '';
+  guests.forEach(g => {
+    const el = document.createElement('div');
+    el.className = 'guest-item';
+    el.innerHTML = `<span class="guest-name-text">${g.name}</span><span class="guest-count-badge">${g.count} հոգի</span>`;
+    container.appendChild(el);
+  });
+}
+
+function launchCelebration() {
+  for (let i = 0; i < 20; i++) setTimeout(spawnPetal, i * 80);
+}
+</script>
+</body>
+</html>
